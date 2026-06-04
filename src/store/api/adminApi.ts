@@ -62,8 +62,7 @@ export const adminApi = createApi({
     }),
     getSiteBranding: builder.query<SiteSettingsAdmin, void>({
       query: () => "/site-details",
-      providesTags: ["SiteBranding"],
-      refetchOnMountOrArgChange: true
+      providesTags: ["SiteBranding"]
     }),
     updateProfile: builder.mutation<{ profile: AdminUser }, { name: string; avatarUrl?: string }>({
       query: (body) => ({ url: "/admin/settings/profile", method: "PUT", body }),

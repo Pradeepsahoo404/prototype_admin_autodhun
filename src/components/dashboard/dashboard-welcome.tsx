@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   ArrowRight,
   FileText,
@@ -59,11 +59,17 @@ export function DashboardWelcome() {
   const { data: complianceData, isLoading: complianceLoading } = useListComplianceDocumentsQuery();
 
   const firstName = me?.name?.split(/\s+/)[0] ?? "Admin";
-  const today = new Date().toLocaleDateString(undefined, {
-    weekday: "long",
-    month: "long",
-    day: "numeric"
-  });
+  const [today, setToday] = useState("");
+
+  useEffect(() => {
+    setToday(
+      new Date().toLocaleDateString(undefined, {
+        weekday: "long",
+        month: "long",
+        day: "numeric"
+      })
+    );
+  }, []);
 
   const inquiries = contactData?.inquiries ?? [];
   const subscribers = newsletterData?.subscribers ?? [];

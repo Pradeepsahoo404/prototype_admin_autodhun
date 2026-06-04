@@ -1,7 +1,7 @@
 "use client";
 
 import { Plus, Trash2 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 
 import { useToast } from "@/components/providers/toast-provider";
@@ -48,7 +48,7 @@ function newPlan(index: number): AutodhunRedPlanAdmin {
   };
 }
 
-export default function AutodhunRedPlansPage() {
+function AutodhunRedPlansPageContent() {
   const { showToast } = useToast();
   const params = useSearchParams();
   const router = useRouter();
@@ -582,5 +582,23 @@ export default function AutodhunRedPlansPage() {
       </AdminForm>
       )}
     </>
+  );
+}
+
+export default function AutodhunRedPlansPage() {
+  return (
+    <Suspense
+      fallback={
+        <>
+          <PageHeader
+            title="Autodhun Red Plans"
+            description="Manage one or more pricing cards on /autodhun-red/plans. Active plans appear on the site in order."
+          />
+          <LoadingBlock />
+        </>
+      }
+    >
+      <AutodhunRedPlansPageContent />
+    </Suspense>
   );
 }

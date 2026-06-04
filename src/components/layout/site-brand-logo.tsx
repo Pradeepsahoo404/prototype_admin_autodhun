@@ -34,10 +34,11 @@ export function SiteBrandLogo({
       <Image
         key={src}
         alt={site.brandName}
-        className={cn("h-auto w-full max-w-full object-contain object-left", imageClassName)}
+        className={cn("max-w-full object-contain object-left", imageClassName)}
         height={height}
         priority={priority}
         src={src}
+        style={{ width: "auto", height: "auto" }}
         width={width}
       />
     </span>
