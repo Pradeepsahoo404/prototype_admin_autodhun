@@ -28,11 +28,11 @@ import {
 
 const DEFAULT_SITE = {
   brandName: "Autodhun",
-  logoUrl: "/autodhun-logo.png",
-  email: "admin@autodhundigital.in",
+  logoUrl: "/Autodhun_logo_white_n_green_1388x250.png",
+  email: "help@autodhun.com",
   phone: "9135555656",
-  addressLine1: "New Sarpanch Colony",
-  addressLine2: "Jamalpur, Ludhiana — 141010"
+  addressLine1: "Near Haria Industrial Compound",
+  addressLine2: "Majiwada, Thane(W) - 400 601"
 };
 
 function FooterLogoField({
@@ -72,7 +72,7 @@ function FooterLogoField({
         {uploading ? "Uploading…" : "Upload image"}
         <input type="file" accept="image/*" className="hidden" disabled={uploading} onChange={onFile} />
       </label>
-      <TextInput value={value} placeholder="/autodhun-logo.png" onChange={(e) => onChange(e.target.value)} />
+      <TextInput value={value} placeholder="/Autodhun_logo_white_n_green_1388x250.png" onChange={(e) => onChange(e.target.value)} />
       {error ? <p className="mt-2 text-xs text-red-400">{error}</p> : null}
       {value ? (
         <div className="admin-settings-logo-preview">
